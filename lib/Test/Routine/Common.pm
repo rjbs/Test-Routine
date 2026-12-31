@@ -31,8 +31,17 @@ sub run_test {
 
   my $name = $test->name;
 
+  # The method is called by name, as it always has been, and the body is what
+  # runs when it's found.  A test declared inside another test's body is a
+  # method on the role and not on the composed class, so the instance may not
+  # have it; then the method object itself is called, with the instance as its
+  # invocant.  See GH#15.
+  my $body = $self->can($name)
+    ? sub { $self->$name }
+    : sub { $test->execute($self) };
+
   # Capture and return whether the test as a whole succeeded or not
-  my $rc = Test::Abortable::subtest($test->description, sub { $self->$name });
+  my $rc = Test::Abortable::subtest($test->description, $body);
 
   $ctx->release;
 
