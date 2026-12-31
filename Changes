@@ -1,6 +1,8 @@
 Revision history for {{$dist->name}}
 
 {{$NEXT}}
+        - a `test` declared inside another test's body is run, as a subtest of
+          it, instead of not being run at all (GH#15)
 
 0.032     2026-03-11 22:13:59-04:00 America/New_York
         - add Test::Routine::Runner::NoSubtest, to run all the tests on an
